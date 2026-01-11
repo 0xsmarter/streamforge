@@ -1,0 +1,27 @@
+server:
+  listen_address: "0.0.0.0:8080"
+  max_connections: 100000
+  http:
+    request_timeout_secs: 30
+    keep_alive_timeout_secs: 60
+    max_header_size_bytes: 8192
+
+load_balancer:
+  strategy: round_robin
+
+backends:
+  - id: "server-1"
+    address: "http://127.0.0.1:3000"
+    weight: 100
+    enabled: true
+
+health_check:
+  interval_secs: 10
+  timeout_secs: 5
+  unhealthy_threshold: 3
+  healthy_threshold: 2
+
+rate_limit:
+  global:
+    requests_per_second: 10000
+    burst_size: 200

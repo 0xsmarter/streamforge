@@ -1,0 +1,92 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/streamforge",
+    "crates/streamforge-core",
+    "crates/streamforge-config",
+    "crates/streamforge-metrics",
+    "crates/streamforge-tls",
+    "crates/streamforge-ratelimit",
+    "crates/streamforge-admin", "crates/streamforge-events", "crates/streamforge-tui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["StreamForge Team"]
+license = "Apache-2.0"
+repository = "https://github.com/streamforge/streamforge"
+rust-version = "1.75"
+
+[workspace.dependencies]
+# Async Runtime
+tokio = { version = "1.35", features = ["full", "tracing"] }
+tokio-util = { version = "0.7", features = ["codec", "io"] }
+tokio-stream = "0.1"
+
+# HTTP & Networking
+hyper = { version = "1.1", features = ["full"] }
+hyper-util = { version = "0.1", features = ["full"] }
+http = "1.0"
+http-body-util = "0.1"
+tower = { version = "0.4", features = ["full"] }
+tower-service = "0.3"
+tower-http = { version = "0.5", features = ["full"] }
+
+# TLS
+rustls = { version = "0.22", features = ["ring"] }
+tokio-rustls = "0.25"
+rustls-pemfile = "2.0"
+webpki-roots = "0.26"
+
+# Serialization & Config
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+toml = "0.8"
+
+# Concurrency
+dashmap = "5.5"
+parking_lot = "0.12"
+crossbeam = "0.8"
+arc-swap = "1.6"
+
+# Metrics & Observability
+prometheus = { version = "0.13", features = ["process"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tracing-opentelemetry = "0.22"
+opentelemetry = "0.21"
+
+# Utilities
+bytes = "1.5"
+pin-project-lite = "0.2"
+futures = "0.3"
+async-trait = "0.1"
+thiserror = "1.0"
+anyhow = "1.0"
+uuid = { version = "1.6", features = ["v4", "fast-rng"] }
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.8"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+siphasher = "1.0"
+
+# CLI
+clap = { version = "4.4", features = ["derive", "env"] }
+
+# Testing
+criterion = { version = "0.5", features = ["async_tokio"] }
+mockall = "0.12"
+wiremock = "0.5"
+tokio-test = "0.4"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true
+opt-level = 3
+
+[profile.bench]
+lto = "thin"
+codegen-units = 1

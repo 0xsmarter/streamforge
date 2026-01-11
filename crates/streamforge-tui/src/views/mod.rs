@@ -1,0 +1,19 @@
+pub mod alerts;
+pub mod backends;
+pub mod config;
+pub mod dashboard;
+pub mod health;
+pub mod help;
+pub mod logs;
+pub mod metrics;
+pub mod traffic;
+
+pub use alerts::AlertsView;
+pub use backends::BackendsView;
+pub use config::ConfigView;
+pub use dashboard::DashboardView;
+pub use health::HealthView;
+pub use help::HelpView;
+pub use logs::LogsView;
+pub use metrics::MetricsView;
+pub use traffic::TrafficView;

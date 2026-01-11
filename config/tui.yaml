@@ -1,0 +1,21 @@
+tui:
+  theme: "dark"
+
+  # Available themes: dark, light, dracula, solarized
+
+  performance:
+    tick_rate_ms: 30
+    animation_fps: 60
+
+  components:
+    dashboard:
+      graphs_enabled: true
+    latency_threshold: 100 # ms
+
+keybindings:
+  quit: "q"
+  tab_next: "Tab"
+  tab_prev: "BackTab"
+  nav_up: "k"
+  nav_down: "j"
+  toggle_menu: ":"

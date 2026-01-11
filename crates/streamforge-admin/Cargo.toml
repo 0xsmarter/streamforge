@@ -1,0 +1,37 @@
+[package]
+name = "streamforge-admin"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+# HTTP Server
+hyper = { version = "1.8", features = ["server", "http1", "http2"] }
+hyper-util = { version = "0.1", features = ["server-auto", "tokio"] }
+http-body-util = "0.1"
+
+# Async Runtime
+tokio = { version = "1.49", features = ["full"] }
+
+# Concurrency
+parking_lot = "0.12"
+arc-swap = "1.8"
+
+# Serialization
+serde = "1.0"
+serde_json = "1.0"
+
+# Internal Crates
+streamforge-config = { path = "../streamforge-config" }
+streamforge-core = { path = "../streamforge-core" }
+streamforge-metrics = { path = "../streamforge-metrics" }
+
+# Error Handling
+thiserror = "2.0"
+
+# Utilities
+bytes = "1.11"
+futures = "0.3"
+
+tower = "0.5"
+
+tower-http = "0.6"

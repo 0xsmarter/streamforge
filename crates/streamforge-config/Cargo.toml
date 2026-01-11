@@ -1,0 +1,33 @@
+[package]
+name = "streamforge-config"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_yaml = "0.9"
+serde_json = "1.0"
+toml = "0.9"
+
+# Async & Concurrency
+tokio = { version = "1.49", features = [
+    "rt-multi-thread",
+    "macros",
+    "time",
+    "sync",
+    "fs",
+] }
+
+arc-swap = "1.8"
+
+# File System Watching
+notify = { version = "8.2", features = ["macos_kqueue"] }
+
+# Error Handling & Logging
+thiserror = "2.0"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+# Networking types (for validation)
+url = "2.5"

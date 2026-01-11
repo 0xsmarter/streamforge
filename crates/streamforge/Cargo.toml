@@ -1,0 +1,31 @@
+[package]
+name = "streamforge"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "streamforge"
+path = "src/main.rs"
+
+[dependencies]
+# Async Runtime
+tokio = { version = "1.49", features = ["full"] }
+futures = "0.3"
+
+# CLI
+clap = { version = "4.5", features = ["derive", "env"] }
+
+# Internal Crates
+streamforge-config = { path = "../streamforge-config" }
+streamforge-core = { path = "../streamforge-core" }
+streamforge-tls = { path = "../streamforge-tls" }
+streamforge-metrics = { path = "../streamforge-metrics" }
+streamforge-ratelimit = { path = "../streamforge-ratelimit" }
+streamforge-admin = { path = "../streamforge-admin" }
+streamforge-tui = { path = "../streamforge-tui" }
+streamforge-events = { path = "../streamforge-events" }
+
+# Error Handling & Logging
+color-eyre = "0.6"
+tracing = "0.1"
+tracing-subscriber = "0.3"

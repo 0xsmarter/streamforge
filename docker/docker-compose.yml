@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  streamforge:
+    build: .
+    container_name: streamforge-lb
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config:/app/config
+      - ./logs:/var/log/streamforge
+    environment:
+      - RUST_LOG=info,streamforge=debug
+      - RUST_BACKTRACE=0
+    networks:
+      - lb_network
+
+  # Metrics Exporter (Optional, if separated)
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - lb_network
+
+networks:
+  lb_network:
+    driver: bridge

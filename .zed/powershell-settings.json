@@ -1,0 +1,22 @@
+{
+  "powershell": {
+    "powershellExePath": null,
+    "powershellDefaultVersion": null,
+    "powershellEnableProfileLoading": "no",
+    "powershellAdditionalExePaths": [],
+    "powershellAdditionalModules": [],
+    "powershellEnableConsoleRepl": true,
+    "powershellEnableProfileLoading": false,
+    "powershellEnablePowershellPreviewFeatures": false,
+    "powershellEnableCodeActions": true,
+    "powershellEnableCompletion": true,
+    "powershellEnableHover": true,
+    "powershellEnableIntellisense": true,
+    "powershellEnableDocumentFormatting": true,
+    "powershellEnableDocumentSymbolProvider": true,
+    "powershellEnableWorkspaceSymbolProvider": true,
+    "powershellEnableRunTests": true,
+    "powershellEnablePesterLinter": true,
+    "powershellEnableScriptAnalyzer": true
+  }
+}

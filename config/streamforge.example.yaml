@@ -1,0 +1,37 @@
+# Example Configuration File for StreamForge
+
+server:
+  # Address to bind the load balancer (TCP)
+  listen_address: "0.0.0.0:8080"
+
+  # Maximum concurrent connections
+  max_connections: 100000
+
+  # Request timeout
+  timeout: 30s
+
+load_balancing:
+  # Algorithm choice: RoundRobin, LeastConnections, WeightedRoundRobin, IpHash, ConsistentHash
+  strategy: RoundRobin
+
+backends:
+  # Define backend servers here
+  - id: "server-1"
+    address: "http://127.0.0.1:3000"
+    weight: 100
+    # Health check specific overrides
+    health_check:
+      path: "/health"
+      interval: 10s
+      timeout: 5s
+
+rate_limiting:
+  global:
+    limit: 10000 # Requests per second per IP
+    burst: 200 # Allow burst up to 200
+
+logging:
+  # Log levels: trace, debug, info, warn, error
+  level: info
+  # Formats: json, logfmt, pretty
+  format: json

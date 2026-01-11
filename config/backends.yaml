@@ -1,0 +1,13 @@
+backends:
+  - id: "us-east-1"
+    address: "http://10.0.1.50:80"
+    weight: 50
+  - id: "us-east-2"
+    address: "http://10.0.1.51:80"
+    weight: 50
+  - id: "us-west-1"
+    address: "http://10.0.2.50:80"
+    weight: 50
+  - id: "us-west-2"
+    address: "http://10.0.2.51:80"
+    weight: 50

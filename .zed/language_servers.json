@@ -1,0 +1,12 @@
+{
+  "docker-compose": {
+    "command": "pwsh",
+    "args": [
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "${home}/AppData/Local/Zed/extensions/work/docker-compose/node_modules/.bin/docker-compose-langserver.ps1"
+    ]
+  }
+}
